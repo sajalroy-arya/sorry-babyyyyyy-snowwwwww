@@ -1,0 +1,420 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+.wrap{width:100%;max-width:500px;margin:1.5rem auto;font-family:var(--font-sans);}
+.stage{border-radius:20px;overflow:hidden;border:2px solid #F4C0D1;background:#fff;}
+.slides{display:flex;transition:transform 0.5s cubic-bezier(.4,0,.2,1);}
+.slide{min-width:100%;display:flex;flex-direction:column;align-items:center;padding:0 0 24px;}
+svg.art{width:100%;display:block;}
+.msg-box{margin:0 20px;padding:16px 20px;border-radius:16px;text-align:center;}
+.msg-title{font-size:18px;font-weight:500;margin-bottom:6px;}
+.msg-body{font-size:14px;line-height:1.6;}
+.from{font-size:12px;margin-top:10px;opacity:0.7;font-style:italic;}
+.nav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px;}
+.nbtn{width:36px;height:36px;border-radius:50%;border:1.5px solid #F4C0D1;background:#fff;cursor:pointer;font-size:20px;color:#D4537E;display:flex;align-items:center;justify-content:center;transition:background .15s;}
+.nbtn:hover{background:#FBEAF0;}
+.nbtn:disabled{opacity:.3;cursor:default;}
+.dots{display:flex;gap:6px;}
+.dot{width:8px;height:8px;border-radius:50%;background:#F4C0D1;cursor:pointer;border:none;padding:0;transition:background .2s,transform .2s;}
+.dot.on{background:#D4537E;transform:scale(1.35);}
+.ctr{font-size:12px;color:#D4537E;text-align:center;margin-top:6px;opacity:.7;}
+</style>
+
+<div class="wrap">
+<div class="stage">
+<div class="slides" id="slides">
+
+<!-- SLIDE 1: sad Sajal with broken heart -->
+<div class="slide">
+<svg class="art" viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg">
+<rect width="500" height="220" fill="#FFF0F5"/>
+<!-- stars bg -->
+<circle cx="60" cy="30" r="3" fill="#FACDD9"/><circle cx="440" cy="25" r="2" fill="#FACDD9"/>
+<circle cx="400" cy="55" r="3" fill="#FACDD9"/><circle cx="100" cy="60" r="2" fill="#FACDD9"/>
+<!-- ground -->
+<ellipse cx="250" cy="215" rx="220" ry="18" fill="#F9D5E5"/>
+<!-- Sajal character (sad boy on left) -->
+<g transform="translate(110,50)">
+  <!-- body -->
+  <ellipse cx="0" cy="90" rx="28" ry="38" fill="#FADADD"/>
+  <!-- shirt stripes -->
+  <rect x="-28" y="75" width="56" height="6" rx="3" fill="#F7C5CF" opacity=".6"/>
+  <rect x="-28" y="87" width="56" height="6" rx="3" fill="#F7C5CF" opacity=".6"/>
+  <!-- head -->
+  <circle cx="0" cy="38" r="34" fill="#FFD9B0"/>
+  <!-- hair -->
+  <path d="M-34 30 Q-30 -10 0 -8 Q30 -10 34 30 Q20 18 0 20 Q-20 18 -34 30Z" fill="#5C3D2E"/>
+  <!-- sad eyes -->
+  <ellipse cx="-10" cy="35" rx="5" ry="6" fill="#fff"/>
+  <circle cx="-10" cy="37" r="3" fill="#5C3D2E"/>
+  <ellipse cx="10" cy="35" rx="5" ry="6" fill="#fff"/>
+  <circle cx="10" cy="37" r="3" fill="#5C3D2E"/>
+  <!-- sad eyebrows -->
+  <path d="M-16 25 Q-10 22 -4 25" stroke="#5C3D2E" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M4 25 Q10 22 16 25" stroke="#5C3D2E" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- sad mouth -->
+  <path d="M-8 50 Q0 46 8 50" stroke="#C87A7A" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- tear -->
+  <ellipse cx="-10" cy="45" rx="2.5" ry="4" fill="#A8D8EA"/>
+  <!-- arms drooping -->
+  <path d="M-28 80 Q-50 95 -45 115" stroke="#FFD9B0" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <path d="M28 80 Q50 95 45 115" stroke="#FFD9B0" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <!-- legs -->
+  <path d="M-12 128 L-16 170" stroke="#FADADD" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <path d="M12 128 L16 170" stroke="#FADADD" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <!-- shoes -->
+  <ellipse cx="-18" cy="172" rx="12" ry="7" fill="#5C3D2E"/>
+  <ellipse cx="18" cy="172" rx="12" ry="7" fill="#5C3D2E"/>
+</g>
+<!-- broken heart floating -->
+<g transform="translate(230,60)">
+  <path d="M0 15 C0 5 -20 -10 -20 5 C-20 18 0 32 0 32 C0 32 20 18 20 5 C20 -10 0 5 0 15Z" fill="#E24B4A"/>
+  <rect x="-2" y="5" width="4" height="22" fill="#fff" opacity=".5" transform="rotate(-15)"/>
+  <line x1="-3" y1="12" x2="3" y2="12" stroke="#fff" stroke-width="2" stroke-dasharray="2,2" opacity=".5"/>
+  <!-- crack -->
+  <path d="M0 0 L-2 10 L2 15 L-1 30" stroke="#fff" stroke-width="1.5" fill="none" opacity=".8"/>
+</g>
+<!-- "I messed up" speech bubble -->
+<g transform="translate(185,30)">
+  <rect x="0" y="0" width="130" height="38" rx="12" fill="#fff" stroke="#F4C0D1" stroke-width="1.5"/>
+  <polygon points="30,38 45,38 38,52" fill="#fff" stroke="#F4C0D1" stroke-width="1" stroke-linejoin="round"/>
+  <text x="65" y="16" text-anchor="middle" font-size="11" fill="#D4537E" font-family="sans-serif" font-weight="500">I messed up 😔</text>
+  <text x="65" y="30" text-anchor="middle" font-size="10" fill="#993556" font-family="sans-serif">I'm so sorry, Maneef!</text>
+</g>
+<!-- sweat drops around Sajal -->
+<circle cx="165" cy="90" r="4" fill="#A8D8EA" opacity=".8"/>
+<circle cx="158" cy="102" r="3" fill="#A8D8EA" opacity=".6"/>
+</svg>
+<div class="msg-box" style="background:#FFF0F5;border:1.5px solid #F4C0D1;">
+  <div class="msg-title" style="color:#72243E;">Oh no, Maneef... I'm so sorry 😞</div>
+  <div class="msg-body" style="color:#993556;">I made a joke I really shouldn't have. It wasn't funny — it was just wrong of me.</div>
+  <div class="from">— Sajal, full of regret</div>
+</div>
+</div>
+
+<!-- SLIDE 2: Sajal on knees begging with flowers -->
+<div class="slide">
+<svg class="art" viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg">
+<rect width="500" height="220" fill="#FFF8E7"/>
+<ellipse cx="250" cy="215" rx="220" ry="18" fill="#FAE8B0"/>
+<!-- confetti bits -->
+<rect x="80" y="20" width="10" height="6" rx="2" fill="#F4C0D1" transform="rotate(20,80,20)"/>
+<rect x="400" y="40" width="8" height="5" rx="2" fill="#AFA9EC" transform="rotate(-15,400,40)"/>
+<rect x="150" y="50" width="7" height="4" rx="2" fill="#9FE1CB" transform="rotate(10,150,50)"/>
+<rect x="350" y="25" width="9" height="5" rx="2" fill="#FAC775" transform="rotate(-30,350,25)"/>
+<!-- Sajal kneeling -->
+<g transform="translate(140,45)">
+  <circle cx="0" cy="38" r="34" fill="#FFD9B0"/>
+  <path d="M-34 30 Q-30 -10 0 -8 Q30 -10 34 30 Q20 18 0 20 Q-20 18 -34 30Z" fill="#5C3D2E"/>
+  <!-- puppy eyes -->
+  <ellipse cx="-10" cy="35" rx="6" ry="7" fill="#fff"/>
+  <circle cx="-10" cy="37" r="4" fill="#5C3D2E"/>
+  <ellipse cx="10" cy="35" rx="6" ry="7" fill="#fff"/>
+  <circle cx="10" cy="37" r="4" fill="#5C3D2E"/>
+  <!-- shine in eyes -->
+  <circle cx="-8" cy="34" r="1.5" fill="#fff"/>
+  <circle cx="12" cy="34" r="1.5" fill="#fff"/>
+  <!-- pleading mouth -->
+  <path d="M-8 51 Q0 47 8 51" stroke="#C87A7A" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- blush -->
+  <ellipse cx="-16" cy="45" rx="7" ry="4" fill="#F9A8C3" opacity=".5"/>
+  <ellipse cx="16" cy="45" rx="7" ry="4" fill="#F9A8C3" opacity=".5"/>
+  <!-- body -->
+  <ellipse cx="0" cy="90" rx="28" ry="38" fill="#B5D4F4"/>
+  <!-- arms up holding flowers -->
+  <path d="M-28 78 Q-55 55 -62 38" stroke="#FFD9B0" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <path d="M28 78 Q55 55 62 38" stroke="#FFD9B0" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <!-- kneeling legs -->
+  <path d="M-12 128 Q-20 148 -18 170" stroke="#B5D4F4" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <path d="M12 128 Q20 148 18 170" stroke="#B5D4F4" stroke-width="14" stroke-linecap="round" fill="none"/>
+</g>
+<!-- bouquet of flowers left hand -->
+<g transform="translate(60,28)">
+  <line x1="18" y1="60" x2="18" y2="90" stroke="#5C8A2E" stroke-width="3"/>
+  <line x1="10" y1="65" x2="10" y2="88" stroke="#5C8A2E" stroke-width="3"/>
+  <line x1="26" y1="65" x2="26" y2="88" stroke="#5C8A2E" stroke-width="3"/>
+  <!-- rose 1 -->
+  <circle cx="10" cy="52" r="10" fill="#E24B4A"/>
+  <circle cx="10" cy="47" r="6" fill="#F09595"/>
+  <circle cx="10" cy="44" r="3" fill="#FCEBEB"/>
+  <!-- rose 2 -->
+  <circle cx="26" cy="52" r="10" fill="#D4537E"/>
+  <circle cx="26" cy="47" r="6" fill="#ED93B1"/>
+  <circle cx="26" cy="44" r="3" fill="#FBEAF0"/>
+  <!-- rose 3 -->
+  <circle cx="18" cy="42" r="11" fill="#EF9F27"/>
+  <circle cx="18" cy="37" r="7" fill="#FAC775"/>
+  <circle cx="18" cy="33" r="4" fill="#FAEEDA"/>
+  <!-- leaves -->
+  <ellipse cx="5" cy="68" rx="6" ry="3" fill="#5C8A2E" transform="rotate(-30,5,68)"/>
+  <ellipse cx="31" cy="68" rx="6" ry="3" fill="#5C8A2E" transform="rotate(30,31,68)"/>
+  <rect x="12" y="86" width="12" height="8" rx="3" fill="#F7C5CF"/>
+</g>
+<!-- bouquet right -->
+<g transform="translate(350,28)">
+  <line x1="18" y1="60" x2="18" y2="90" stroke="#5C8A2E" stroke-width="3"/>
+  <line x1="10" y1="65" x2="10" y2="88" stroke="#5C8A2E" stroke-width="3"/>
+  <line x1="26" y1="65" x2="26" y2="88" stroke="#5C8A2E" stroke-width="3"/>
+  <circle cx="10" cy="52" r="10" fill="#7F77DD"/>
+  <circle cx="10" cy="47" r="6" fill="#AFA9EC"/>
+  <circle cx="10" cy="44" r="3" fill="#EEEDFE"/>
+  <circle cx="26" cy="52" r="10" fill="#E24B4A"/>
+  <circle cx="26" cy="47" r="6" fill="#F09595"/>
+  <circle cx="26" cy="44" r="3" fill="#FCEBEB"/>
+  <circle cx="18" cy="42" r="11" fill="#D4537E"/>
+  <circle cx="18" cy="37" r="7" fill="#ED93B1"/>
+  <circle cx="18" cy="33" r="4" fill="#FBEAF0"/>
+  <ellipse cx="5" cy="68" rx="6" ry="3" fill="#5C8A2E" transform="rotate(-30,5,68)"/>
+  <ellipse cx="31" cy="68" rx="6" ry="3" fill="#5C8A2E" transform="rotate(30,31,68)"/>
+  <rect x="12" y="86" width="12" height="8" rx="3" fill="#EEEDFE"/>
+</g>
+<!-- stars around -->
+<text x="310" y="55" font-size="18" font-family="sans-serif" fill="#FAC775">✦</text>
+<text x="80" y="170" font-size="14" font-family="sans-serif" fill="#ED93B1">✦</text>
+<text x="420" y="170" font-size="16" font-family="sans-serif" fill="#9FE1CB">✦</text>
+</svg>
+<div class="msg-box" style="background:#FFFBF0;border:1.5px solid #FAC775;">
+  <div class="msg-title" style="color:#633806;">These flowers are for you 🌸</div>
+  <div class="msg-body" style="color:#854F0B;">My words hurt you, and I take full responsibility. You deserve an apology — a real, heartfelt one. I was thoughtless.</div>
+  <div class="from">— Sajal, on his knees</div>
+</div>
+</div>
+
+<!-- SLIDE 3: Crown for Maneef - she is a queen -->
+<div class="slide">
+<svg class="art" viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg">
+<rect width="500" height="220" fill="#F5F0FF"/>
+<ellipse cx="250" cy="215" rx="220" ry="18" fill="#D8D0F8"/>
+<!-- sparkles -->
+<text x="55" y="60" font-size="20" font-family="sans-serif" fill="#7F77DD">✦</text>
+<text x="420" y="50" font-size="16" font-family="sans-serif" fill="#EF9F27">✦</text>
+<text x="390" y="110" font-size="12" font-family="sans-serif" fill="#D4537E">✦</text>
+<text x="85" y="130" font-size="14" font-family="sans-serif" fill="#FAC775">✦</text>
+<!-- Maneef character (queen, center) -->
+<g transform="translate(250,30)">
+  <!-- crown -->
+  <polygon points="-36,0 -28,-22 -18,-8 0,-28 18,-8 28,-22 36,0" fill="#EF9F27" stroke="#BA7517" stroke-width="1.5"/>
+  <!-- crown gems -->
+  <circle cx="-28" cy="-18" r="4" fill="#E24B4A"/>
+  <circle cx="0" cy="-24" r="5" fill="#7F77DD"/>
+  <circle cx="28" cy="-18" r="4" fill="#1D9E75"/>
+  <!-- crown base -->
+  <rect x="-38" y="-2" width="76" height="10" rx="3" fill="#EF9F27" stroke="#BA7517" stroke-width="1"/>
+  <!-- head -->
+  <circle cx="0" cy="42" r="36" fill="#FFE0C0"/>
+  <!-- hair long and beautiful -->
+  <path d="M-36 35 Q-40 80 -35 130" stroke="#3D2314" stroke-width="18" stroke-linecap="round" fill="none"/>
+  <path d="M36 35 Q40 80 35 130" stroke="#3D2314" stroke-width="18" stroke-linecap="round" fill="none"/>
+  <path d="M-36 30 Q-30 -5 0 2 Q30 -5 36 30" fill="#3D2314"/>
+  <!-- happy eyes -->
+  <path d="M-14 38 Q-9 32 -4 38" stroke="#3D2314" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M4 38 Q9 32 14 38" stroke="#3D2314" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <!-- eye shine -->
+  <circle cx="-9" cy="36" r="2" fill="#fff" opacity=".7"/>
+  <circle cx="9" cy="36" r="2" fill="#fff" opacity=".7"/>
+  <!-- blush -->
+  <ellipse cx="-18" cy="50" rx="8" ry="5" fill="#F9A8C3" opacity=".5"/>
+  <ellipse cx="18" cy="50" rx="8" ry="5" fill="#F9A8C3" opacity=".5"/>
+  <!-- smile -->
+  <path d="M-12 57 Q0 66 12 57" stroke="#C87A7A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <!-- body with fancy dress -->
+  <path d="M-34 78 Q-50 120 -55 180 L55 180 Q50 120 34 78Z" fill="#7F77DD"/>
+  <!-- dress details -->
+  <path d="M-20 85 Q0 95 20 85" stroke="#AFA9EC" stroke-width="2" fill="none"/>
+  <path d="M-25 100 Q0 112 25 100" stroke="#AFA9EC" stroke-width="2" fill="none"/>
+  <!-- arms elegant -->
+  <path d="M-34 88 Q-62 105 -60 120" stroke="#FFE0C0" stroke-width="11" stroke-linecap="round" fill="none"/>
+  <path d="M34 88 Q62 105 60 120" stroke="#FFE0C0" stroke-width="11" stroke-linecap="round" fill="none"/>
+</g>
+<!-- floating hearts -->
+<text x="100" y="90" font-size="22" font-family="sans-serif" fill="#D4537E" opacity=".8">♥</text>
+<text x="370" y="80" font-size="18" font-family="sans-serif" fill="#7F77DD" opacity=".8">♥</text>
+<text x="430" y="140" font-size="14" font-family="sans-serif" fill="#EF9F27" opacity=".8">♥</text>
+<text x="60" y="170" font-size="14" font-family="sans-serif" fill="#1D9E75" opacity=".8">♥</text>
+</svg>
+<div class="msg-box" style="background:#F5F0FF;border:1.5px solid #CECBF6;">
+  <div class="msg-title" style="color:#3C3489;">You are a queen, Maneef 👑</div>
+  <div class="msg-body" style="color:#534AB7;">You deserve to be treated with respect and kindness — always. What I said didn't reflect that, and I am truly ashamed.</div>
+  <div class="from">— Sajal, who knows your worth</div>
+</div>
+</div>
+
+<!-- SLIDE 4: Sajal with sorry sign and puppy -->
+<div class="slide">
+<svg class="art" viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg">
+<rect width="500" height="220" fill="#E8FBF4"/>
+<ellipse cx="250" cy="215" rx="220" ry="18" fill="#9FE1CB"/>
+<!-- "SORRY" big sign held up -->
+<g transform="translate(250,20)">
+  <rect x="-90" y="0" width="180" height="55" rx="10" fill="#fff" stroke="#1D9E75" stroke-width="2"/>
+  <!-- banner wave effect -->
+  <path d="M-90 55 Q-45 65 0 55 Q45 65 90 55" stroke="#1D9E75" stroke-width="2" fill="#E1F5EE"/>
+  <text x="0" y="38" text-anchor="middle" font-size="30" font-weight="700" fill="#0F6E56" font-family="sans-serif">SORRY!</text>
+  <!-- sign stick -->
+  <rect x="-4" y="55" width="8" height="45" rx="3" fill="#854F0B"/>
+</g>
+<!-- Sajal holding sign -->
+<g transform="translate(250,105)">
+  <circle cx="0" cy="0" r="28" fill="#FFD9B0"/>
+  <path d="M-28 -8 Q-24 -35 0 -33 Q24 -35 28 -8 Q16 -18 0 -16 Q-16 -18 -28 -8Z" fill="#5C3D2E"/>
+  <!-- hopeful eyes wide -->
+  <ellipse cx="-9" cy="-2" rx="5.5" ry="6.5" fill="#fff"/>
+  <circle cx="-9" cy="0" r="3.5" fill="#5C3D2E"/>
+  <circle cx="-7.5" cy="-1.5" r="1.2" fill="#fff"/>
+  <ellipse cx="9" cy="-2" rx="5.5" ry="6.5" fill="#fff"/>
+  <circle cx="9" cy="0" r="3.5" fill="#5C3D2E"/>
+  <circle cx="10.5" cy="-1.5" r="1.2" fill="#fff"/>
+  <path d="M-7 12 Q0 17 7 12" stroke="#C87A7A" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <ellipse cx="-13" cy="8" rx="6" ry="4" fill="#F9A8C3" opacity=".45"/>
+  <ellipse cx="13" cy="8" rx="6" ry="4" fill="#F9A8C3" opacity=".45"/>
+  <!-- body -->
+  <ellipse cx="0" cy="46" rx="25" ry="32" fill="#97C459"/>
+  <!-- arms up holding sign stick -->
+  <path d="M-25 36 Q-38 15 -35 5" stroke="#FFD9B0" stroke-width="11" stroke-linecap="round" fill="none"/>
+  <path d="M25 36 Q38 15 35 5" stroke="#FFD9B0" stroke-width="11" stroke-linecap="round" fill="none"/>
+  <!-- legs -->
+  <path d="M-10 78 L-12 108" stroke="#97C459" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <path d="M10 78 L12 108" stroke="#97C459" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <ellipse cx="-14" cy="110" rx="10" ry="6" fill="#5C3D2E"/>
+  <ellipse cx="14" cy="110" rx="10" ry="6" fill="#5C3D2E"/>
+</g>
+<!-- puppy dog sitting beside -->
+<g transform="translate(380,138)">
+  <!-- body -->
+  <ellipse cx="0" cy="30" rx="22" ry="26" fill="#D3A87A"/>
+  <!-- head -->
+  <circle cx="0" cy="0" r="22" fill="#D3A87A"/>
+  <!-- ears floppy -->
+  <ellipse cx="-18" cy="2" rx="9" ry="16" fill="#B8865A" transform="rotate(-15,-18,2)"/>
+  <ellipse cx="18" cy="2" rx="9" ry="16" fill="#B8865A" transform="rotate(15,18,2)"/>
+  <!-- face -->
+  <ellipse cx="0" cy="6" rx="12" ry="9" fill="#C49466"/>
+  <!-- eyes -->
+  <circle cx="-7" cy="-4" r="5" fill="#fff"/>
+  <circle cx="-7" cy="-3" r="3" fill="#2C1A0E"/>
+  <circle cx="-5.5" cy="-4.5" r="1" fill="#fff"/>
+  <circle cx="7" cy="-4" r="5" fill="#fff"/>
+  <circle cx="7" cy="-3" r="3" fill="#2C1A0E"/>
+  <circle cx="8.5" cy="-4.5" r="1" fill="#fff"/>
+  <!-- nose -->
+  <ellipse cx="0" cy="4" rx="5" ry="4" fill="#8B4513"/>
+  <!-- tongue out -->
+  <path d="M-4 10 Q0 18 4 10" stroke="#E24B4A" stroke-width="3" fill="#E24B4A" stroke-linecap="round"/>
+  <!-- tail wag -->
+  <path d="M20 28 Q45 10 48 25" stroke="#D3A87A" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <!-- paws -->
+  <ellipse cx="-12" cy="54" rx="8" ry="6" fill="#D3A87A"/>
+  <ellipse cx="12" cy="54" rx="8" ry="6" fill="#D3A87A"/>
+</g>
+<!-- speech bubble from dog -->
+<g transform="translate(370,80)">
+  <rect x="0" y="0" width="100" height="30" rx="12" fill="#fff" stroke="#9FE1CB" stroke-width="1.5"/>
+  <polygon points="20,30 32,30 26,42" fill="#fff" stroke="#9FE1CB" stroke-width="1" stroke-linejoin="round"/>
+  <text x="50" y="13" text-anchor="middle" font-size="10" fill="#0F6E56" font-family="sans-serif">woof! forgive</text>
+  <text x="50" y="24" text-anchor="middle" font-size="10" fill="#0F6E56" font-family="sans-serif">him please!</text>
+</g>
+</svg>
+<div class="msg-box" style="background:#E8FBF4;border:1.5px solid #9FE1CB;">
+  <div class="msg-title" style="color:#085041;">Even the puppy agrees — I'm sorry! 🐶</div>
+  <div class="msg-body" style="color:#0F6E56;">I promise I will think before I speak. You matter way more to me than any silly joke ever could.</div>
+  <div class="from">— Sajal (and his regret puppy)</div>
+</div>
+</div>
+
+<!-- SLIDE 5: rainbow and both characters making up -->
+<div class="slide">
+<svg class="art" viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg">
+<rect width="500" height="220" fill="#FFF8FC"/>
+<!-- rainbow -->
+<path d="M50 195 Q250 20 450 195" stroke="#E24B4A" stroke-width="8" fill="none" opacity=".7"/>
+<path d="M65 195 Q250 38 435 195" stroke="#EF9F27" stroke-width="8" fill="none" opacity=".7"/>
+<path d="M80 195 Q250 55 420 195" stroke="#FAC775" stroke-width="8" fill="none" opacity=".7"/>
+<path d="M95 195 Q250 70 405 195" stroke="#97C459" stroke-width="8" fill="none" opacity=".7"/>
+<path d="M110 195 Q250 85 390 195" stroke="#85B7EB" stroke-width="8" fill="none" opacity=".7"/>
+<path d="M125 195 Q250 100 375 195" stroke="#7F77DD" stroke-width="8" fill="none" opacity=".7"/>
+<!-- ground -->
+<ellipse cx="250" cy="215" rx="220" ry="18" fill="#FADADD"/>
+<!-- hearts rain from top -->
+<text x="200" y="35" font-size="16" fill="#D4537E" font-family="sans-serif">♥</text>
+<text x="280" y="25" font-size="12" fill="#7F77DD" font-family="sans-serif">♥</text>
+<text x="150" y="55" font-size="10" fill="#EF9F27" font-family="sans-serif">♥</text>
+<text x="330" y="45" font-size="14" fill="#1D9E75" font-family="sans-serif">♥</text>
+<text x="240" y="50" font-size="18" fill="#E24B4A" font-family="sans-serif">♥</text>
+<!-- Sajal left -->
+<g transform="translate(148,68)">
+  <circle cx="0" cy="35" r="30" fill="#FFD9B0"/>
+  <path d="M-30 27 Q-26 -5 0 -3 Q26 -5 30 27 Q18 16 0 18 Q-18 16 -30 27Z" fill="#5C3D2E"/>
+  <!-- happy eyes -->
+  <path d="M-12 33 Q-7 27 -2 33" stroke="#5C3D2E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M2 33 Q7 27 12 33" stroke="#5C3D2E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M-10 45 Q0 53 10 45" stroke="#C87A7A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="-14" cy="42" rx="7" ry="4" fill="#F9A8C3" opacity=".5"/>
+  <ellipse cx="14" cy="42" rx="7" ry="4" fill="#F9A8C3" opacity=".5"/>
+  <!-- body -->
+  <ellipse cx="0" cy="82" rx="24" ry="30" fill="#FADADD"/>
+  <!-- arm reaching toward Maneef -->
+  <path d="M24 72 Q55 72 72 72" stroke="#FFD9B0" stroke-width="11" stroke-linecap="round" fill="none"/>
+  <path d="M-24 72 Q-36 82 -32 95" stroke="#FFD9B0" stroke-width="11" stroke-linecap="round" fill="none"/>
+  <path d="M-10 112 L-12 148" stroke="#FADADD" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <path d="M10 112 L12 148" stroke="#FADADD" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <ellipse cx="-14" cy="150" rx="10" ry="6" fill="#5C3D2E"/>
+  <ellipse cx="14" cy="150" rx="10" ry="6" fill="#5C3D2E"/>
+</g>
+<!-- Maneef right -->
+<g transform="translate(338,55)">
+  <!-- small crown -->
+  <polygon points="-22,0 -16,-14 -8,-5 0,-18 8,-5 16,-14 22,0" fill="#EF9F27" stroke="#BA7517" stroke-width="1"/>
+  <circle cx="-16" cy="-11" r="3" fill="#E24B4A"/>
+  <circle cx="0" cy="-15" r="3.5" fill="#7F77DD"/>
+  <circle cx="16" cy="-11" r="3" fill="#1D9E75"/>
+  <rect x="-24" y="-2" width="48" height="7" rx="2" fill="#EF9F27" stroke="#BA7517" stroke-width="1"/>
+  <circle cx="0" cy="47" r="30" fill="#FFE0C0"/>
+  <path d="M-30 40 Q-26 10 0 12 Q26 10 30 40 Q18 28 0 30 Q-18 28 -30 40Z" fill="#3D2314"/>
+  <!-- happy squint eyes - she's smiling -->
+  <path d="M-12 44 Q-7 38 -2 44" stroke="#3D2314" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M2 44 Q7 38 12 44" stroke="#3D2314" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M-10 57 Q0 65 10 57" stroke="#C87A7A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="-16" cy="52" rx="7" ry="4" fill="#F9A8C3" opacity=".5"/>
+  <ellipse cx="16" cy="52" rx="7" ry="4" fill="#F9A8C3" opacity=".5"/>
+  <path d="M-28 78 Q-58 72 -72 72" stroke="#FFE0C0" stroke-width="11" stroke-linecap="round" fill="none"/>
+  <path d="M28 78 Q40 88 36 100" stroke="#FFE0C0" stroke-width="11" stroke-linecap="round" fill="none"/>
+  <path d="M-26 78 Q-38 120 -38 160 L38 160 Q38 120 26 78Z" fill="#7F77DD"/>
+  <path d="M-12 118 L-14 158" stroke="#7F77DD" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <path d="M12 118 L14 158" stroke="#7F77DD" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <ellipse cx="-16" cy="160" rx="10" ry="6" fill="#5C3D2E"/>
+  <ellipse cx="16" cy="160" rx="10" ry="6" fill="#5C3D2E"/>
+</g>
+<!-- handshake / connection heart in middle -->
+<g transform="translate(250,120)">
+  <path d="M0 14 C0 4 -18 -9 -18 4 C-18 16 0 28 0 28 C0 28 18 16 18 4 C18 -9 0 4 0 14Z" fill="#E24B4A"/>
+  <!-- glow lines -->
+  <line x1="0" y1="-10" x2="0" y2="-18" stroke="#EF9F27" stroke-width="2" stroke-linecap="round"/>
+  <line x1="14" y1="-4" x2="20" y2="-10" stroke="#EF9F27" stroke-width="2" stroke-linecap="round"/>
+  <line x1="-14" y1="-4" x2="-20" y2="-10" stroke="#EF9F27" stroke-width="2" stroke-linecap="round"/>
+</g>
+</svg>
+<div class="msg-box" style="background:#FFF0F8;border:1.5px solid #F4C0D1;">
+  <div class="msg-title" style="color:#72243E;">Please forgive me, Maneef 🌈</div>
+  <div class="msg-body" style="color:#993556;">You're my sunshine after the rain. I'm truly, deeply sorry — and I'll always do better for you.</div>
+  <div class="from">— with all my heart, Sajal 💖</div>
+</div>
+</div>
+
+</div><!-- end slides -->
+</div><!-- end stage -->
+
+<div class="ctr" id="ctr">1 / 5</div>
+<div class="nav">
+  <button class="nbtn" id="prev" onclick="mv(-1)" disabled>‹</button>
+  <div class="dots" id="dots"></div>
+  <button class="nbtn" id="next" onclick="mv(1)">›</button>
+</div>
+</div>
+
+<script>
+let c=0,n=5;
+const sl=document.getElementById('slides'),dt=document.getElementById('dots'),ct=document.getElementById('ctr');
+for(let i=0;i<n;i++){const d=document.createElement('button');d.className='dot'+(i===0?' on':'');d.onclick=()=>go(i);dt.appendChild(d);}
+function go(x){c=x;sl.style.transform='translateX(-'+(c*100)+'%)';document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',i===c));document.getElementById('prev').disabled=c===0;document.getElementById('next').disabled=c===n-1;ct.textContent=(c+1)+' / '+n;}
+function mv(d){go(c+d);}
+</script>
